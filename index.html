@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI Hub — топ локальных ИИ и установка через llama</title>
+<meta name="description" content="Топ локальных LLM 2026: Llama, Qwen, DeepSeek, Mistral, Gemma, Phi. Описания, требования к железу и установка через Ollama, llama.cpp и LM Studio.">
+<style>
+:root{--bg:#05070f;--bg2:#0a0f1e;--card:#0e1526;--card2:#121b30;--line:#1e2a44;--txt:#e7ecf6;--muted:#8b9ab8;--acc:#38e8b0;--acc2:#4f8cff;--acc3:#b06bff;--warn:#ffb454;--mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1200px 600px at 10% -10%,#0b1a3a 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#1a0b2e 0%,transparent 55%),var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;mix-blend-mode:screen;animation:float 22s ease-in-out infinite}
+.b1{width:520px;height:520px;background:#1e5cff;top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:#00d9a3;top:120px;right:-140px;animation-delay:-7s}
+.b3{width:420px;height:420px;background:#8b3dff;bottom:-160px;left:30%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(60px,-40px,0) scale(1.12)}66%{transform:translate3d(-50px,30px,0) scale(.94)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,232,176,.6)}70%{box-shadow:0 0 0 12px rgba(56,232,176,0)}100%{box-shadow:0 0 0 0 rgba(56,232,176,0)}}
+.nav a.link{color:var(--muted);margin-left:22px;font-size:14px;font-weight:600}
+.nav a.link:hover{color:var(--txt);text-decoration:none}
+@media(max-width:720px){.nav a.link{display:none}}
+.hero{padding:96px 0 64px;text-align:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(56,232,176,.06);color:var(--acc);font-size:13px;font-weight:700;letter-spacing:.4px;margin-bottom:22px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 18px;font-weight:900;letter-spacing:-1.5px}
+.grad{background:linear-gradient(100deg,var(--acc) 0%,var(--acc2) 45%,var(--acc3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2.2vw,19px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px auto 0;max-width:900px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px 14px;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:#2c3d63}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--txt)}
+.stat span{font-size:12.5px;color:var(--muted)}
+section{padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:38px}
+.kicker{color:var(--acc);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,40px);margin:10px 0 12px;letter-spacing:-.8px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-6px);border-color:#2b3c60;box-shadow:0 18px 50px -20px rgba(79,140,255,.45)}
+.card h3{margin:0 0 4px;font-size:19px;letter-spacing:-.3px}
+.vendor{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
+.tag.g{color:var(--acc);border-color:rgba(56,232,176,.35);background:rgba(56,232,176,.07)}
+.tag.b{color:#8ab4ff;border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+.tag.p{color:#c9a3ff;border-color:rgba(176,107,255,.35);background:rgba(176,107,255,.08)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.spec div{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.spec b{display:block;font-size:13px;color:var(--txt)}
+.spec span{font-size:11px;color:var(--muted)}
+code.pull{display:block;font-family:var(--mono);font-size:12.5px;color:var(--acc);background:#071019;border:1px solid #142033;border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.03);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+tr:last-child td{border-bottom:0}tr:hover td{background:rgba(79,140,255,.05)}
+td b{color:var(--txt)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s}
+.tab:hover{color:var(--txt);border-color:#2b3c60}
+.tab.active{color:#04120c;background:linear-gradient(120deg,var(--acc),#7af5c9);border-color:transparent}
+.panel{display:none;animation:fade .35s ease}.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step{display:flex;gap:16px;margin-bottom:18px}
+.num{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;background:rgba(56,232,176,.1);color:var(--acc);border:1px solid rgba(56,232,176,.3)}
+.step h4{margin:0 0 4px;font-size:15px}
+.step p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.code{position:relative;font-family:var(--mono);font-size:13px;background:#060d16;border:1px solid #142033;border-radius:12px;padding:14px 46px 14px 16px;overflow-x:auto;white-space:pre;color:#cfe6ff}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#0b1420;color:var(--muted);border-radius:8px;padding:5px 9px;font-size:11px;cursor:pointer;font-family:var(--sans)}
+.copy:hover{color:var(--acc);border-color:rgba(56,232,176,.4)}
+.copy.ok{color:var(--acc);border-color:var(--acc)}
+.note{border-left:3px solid var(--warn);background:rgba(255,180,84,.06);padding:12px 16px;border-radius:0 10px 10px 0;color:#f3d9b5;font-size:13.5px;margin:16px 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:999px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-overlay"></div>
+<header class="nav"><div class="wrap nav-in"><div class="brand"><span class="dot"></span> Local AI Hub</div><nav><a class="link" href="#models">Модели</a><a class="link" href="#hardware">Под железо</a><a class="link" href="#install">Установка</a><a class="link" href="#faq">FAQ</a></nav></div></header>
+<main>
+<section class="hero wrap">
+<div class="badge reveal">● работает офлайн · без API-ключей · данные не уходят</div>
+<h1 class="reveal">Топ локальных ИИ<br><span class="grad">и как поставить их через llama</span></h1>
+<p class="lead reveal">Подборка лучших открытых LLM 2026 года: описания, требования к железу и пошаговая установка через <b>Ollama</b>, <b>llama.cpp</b> и <b>LM Studio</b>. Всё запускается на вашем компьютере.</p>
+<div class="stats">
+<div class="stat reveal"><b>0 ₽</b><span>за токены и API</span></div>
+<div class="stat reveal"><b>100%</b><span>приватность данных</span></div>
+<div class="stat reveal"><b>24/7</b><span>без интернета</span></div>
+<div class="stat reveal"><b>8+ ГБ</b><span>хватит для старта</span></div>
+</div>
+</section>
+<section id="models" class="wrap">
+<div class="sec-head reveal"><div class="kicker">Модели</div><h2>Лучшие локальные LLM</h2><p>Открытые веса, которые реально запускаются дома. Указан размер в квантовании Q4 и минимальная память для комфортной работы.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="vendor">Meta</div><h3>Llama 3.3 70B</h3><div class="tags"><span class="tag g">универсал</span><span class="tag b">128K контекст</span></div><p>Флагман открытой линейки. Отличный баланс reasoning, кода и живого диалога. Идеален, если есть 48 ГБ RAM или пара GPU.</p><div class="spec"><div><b>~40 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>128K</b><span>контекст</span></div></div><code class="pull">ollama run llama3.3:70b</code></article>
+<article class="card reveal"><div class="vendor">Alibaba</div><h3>Qwen3 32B</h3><div class="tags"><span class="tag g">агенты</span><span class="tag p">reasoning</span></div><p>Сильнейшая открытая модель для агентов и инструментов. Есть режим «thinking». Отдельная версия Qwen3-Coder — под программирование.</p><div class="spec"><div><b>~20 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>128K</b><span>контекст</span></div></div><code class="pull">ollama run qwen3:32b</code></article>
+<article class="card reveal"><div class="vendor">DeepSeek</div><h3>DeepSeek-R1 Distill 32B</h3><div class="tags"><span class="tag p">рассуждения</span><span class="tag b">математика</span></div><p>Дистиллят знаменитой R1. Показывает цепочку размышлений, сильно решает задачи по математике, логике и коду.</p><div class="spec"><div><b>~20 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>128K</b><span>контекст</span></div></div><code class="pull">ollama run deepseek-r1:32b</code></article>
+<article class="card reveal"><div class="vendor">Mistral AI</div><h3>Mistral Small 3.2 24B</h3><div class="tags"><span class="tag g">быстрая</span><span class="tag b">128K</span></div><p>Очень шустрая и аккуратная модель на 24B. Хорошо следует инструкциям, отлично работает на одном GPU 24 ГБ.</p><div class="spec"><div><b>~15 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>128K</b><span>контекст</span></div></div><code class="pull">ollama run mistral-small3.2:24b</code></article>
+<article class="card reveal"><div class="vendor">Google</div><h3>Gemma 3 27B</h3><div class="tags"><span class="tag p">мультимодал</span><span class="tag g">vision</span></div><p>Понимает картинки и текст, 140+ языков. Удобна для описания изображений, OCR-подобных задач и мультиязычных проектов.</p><div class="spec"><div><b>~18 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>128K</b><span>контекст</span></div></div><code class="pull">ollama run gemma3:27b</code></article>
+<article class="card reveal"><div class="vendor">Microsoft</div><h3>Phi-4 14B</h3><div class="tags"><span class="tag g">лёгкая</span><span class="tag b">логика</span></div><p>Лучший выбор для слабого железа: 14B параметров, но сильная математика и рассуждения. Влезает в 12–16 ГБ.</p><div class="spec"><div><b>~9 ГБ</b><span>Q4 · RAM/VRAM</span></div><div><b>16K</b><span>контекст</span></div></div><code class="pull">ollama run phi4:14b</code></article>
+</div>
+</section>
+<section id="hardware" class="wrap">
+<div class="sec-head reveal"><div class="kicker">Железо</div><h2>Что запустить на вашей машине</h2><p>Ориентир по объёму памяти. Для видеокарты считайте VRAM, для CPU-only — системную RAM.</p></div>
+<div class="tablewrap reveal"><table><thead><tr><th>Память</th><th>Рекомендуемые модели</th><th>Скорость</th><th>Для чего</th></tr></thead><tbody>
+<tr><td><b>8 ГБ</b></td><td>Phi-4 mini, Llama 3.2 3B, Qwen3 4B</td><td>быстро</td><td>чат, заметки, лёгкие скрипты</td></tr>
+<tr><td><b>12–16 ГБ</b></td><td>Phi-4 14B, Gemma 3 12B, Qwen3 8B</td><td>комфортно</td><td>код, тексты, ассистент</td></tr>
+<tr><td><b>24 ГБ</b></td><td>Mistral Small 24B, Qwen3 32B (Q4)</td><td>хорошо</td><td>агенты, инструменты, RAG</td></tr>
+<tr><td><b>48–64 ГБ</b></td><td>Llama 3.3 70B (Q4), DeepSeek-R1 32B</td><td>средне</td><td>сложный reasoning, аналитика</td></tr>
+<tr><td><b>CPU-only</b></td><td>Phi-4 mini, Llama 3.2 3B, Qwen3 4B</td><td>медленно, но работает</td><td>приватность без GPU</td></tr>
+</tbody></table></div>
+</section>
+<section id="install" class="wrap">
+<div class="sec-head reveal"><div class="kicker">Установка</div><h2>Три способа запустить «ламу»</h2><p>Ollama — проще всего. llama.cpp — максимум контроля и скорости. LM Studio — графический интерфейс.</p></div>
+<div class="tabs reveal"><button class="tab active" data-tab="ollama">Ollama (просто)</button><button class="tab" data-tab="llamacpp">llama.cpp (контроль)</button><button class="tab" data-tab="lmstudio">LM Studio (GUI)</button></div>
+<div class="panel active" id="ollama">
+<div class="step reveal"><div class="num">1</div><div><h4>Установите Ollama</h4><p>Один установщик для Windows, macOS и Linux.</p><div class="code"><button class="copy">copy</button># Windows (winget)
+winget install Ollama.Ollama
+
+# macOS / Linux
+curl -fsSL https://ollama.com/install.sh | sh</div></div></div>
+<div class="step reveal"><div class="num">2</div><div><h4>Запустите модель</h4><p>Ollama сама скачает веса и поднимет сервер на localhost:11434.</p><div class="code"><button class="copy">copy</button>ollama run qwen3:8b</div></div></div>
+<div class="step reveal"><div class="num">3</div><div><h4>Используйте из кода</h4><p>Совместимо с OpenAI API — подключайте любой клиент, заменив базовый URL.</p><div class="code"><button class="copy">copy</button>from openai import OpenAI
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+r = client.chat.completions.create(
+    model="qwen3:8b",
+    messages=[{"role":"user","content":"Привет!"}]
+)
+print(r.choices[0].message.content)</div></div></div>
+<div class="note">Совет: <b>ollama list</b> покажет скачанные модели, <b>ollama pull имя</b> — докачает без запуска.</div>
+</div>
+<div class="panel" id="llamacpp">
+<div class="step reveal"><div class="num">1</div><div><h4>Соберите llama.cpp</h4><p>Нужен компилятор. С флагом -DGGML_CUDA=ON сборка пойдёт с ускорением на NVIDIA.</p><div class="code"><button class="copy">copy</button>git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON
+cmake --build build --config Release -j</div></div></div>
+<div class="step reveal"><div class="num">2</div><div><h4>Скачайте GGUF-модель</h4><p>Ищите .gguf (Q4_K_M — оптимум размер/качество) на Hugging Face.</p><div class="code"><button class="copy">copy</button>huggingface-cli download Qwen/Qwen3-8B-GGUF qwen3-8b-q4_k_m.gguf --local-dir models</div></div></div>
+<div class="step reveal"><div class="num">3</div><div><h4>Запустите сервер</h4><p>OpenAI-совместимый endpoint на порту 8080. -ngl 99 выгружает все слои на GPU.</p><div class="code"><button class="copy">copy</button>./build/bin/llama-server -m models/qwen3-8b-q4_k_m.gguf -ngl 99 -c 8192 --port 8080</div></div></div>
+<div class="note">Если сборка сложна — Python-биндинги: <b>pip install llama-cpp-python</b>.</div>
+</div>
+<div class="panel" id="lmstudio">
+<div class="step reveal"><div class="num">1</div><div><h4>Скачайте LM Studio</h4><p>Бесплатное приложение с GUI для Windows/macOS/Linux — lmstudio.ai.</p></div></div>
+<div class="step reveal"><div class="num">2</div><div><h4>Найдите модель в Discover</h4><p>Встроенный поиск по Hugging Face. Выберите GGUF нужного размера и нажмите Download.</p></div></div>
+<div class="step reveal"><div class="num">3</div><div><h4>Включите локальный сервер</h4><p>Вкладка Developer → Start Server даёт API на localhost:1234.</p><div class="code"><button class="copy">copy</button># базовый URL для клиентов:
+http://localhost:1234/v1</div></div></div>
+<div class="note">Плюс — всё мышкой. Минус — чуть больше оверхед по памяти.</div>
+</div>
+</section>
+<section id="faq" class="wrap">
+<div class="sec-head reveal"><div class="kicker">FAQ</div><h2>Частые вопросы</h2></div>
+<div class="cards">
+<article class="card reveal"><h3>Нужна ли видеокарта?</h3><p>Нет. Маленькие модели (3–8B) идут и на CPU, просто медленнее. GPU даёт ускорение в 5–20 раз.</p></article>
+<article class="card reveal"><h3>Что такое квантование Q4?</h3><p>Сжатие весов. Q4_K_M уменьшает размер в ~4 раза почти без потери качества — оптимальный старт.</p></article>
+<article class="card reveal"><h3>Данные уходят в сеть?</h3><p>Нет. После скачивания весов всё работает офлайн: запросы не покидают ваш компьютер.</p></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><div>© 2026 Local AI Hub · открытые модели, локальный запуск</div><div class="pill"><span class="live"></span> статический сайт · GitHub Pages</div></div></footer>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active')})});
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var box=btn.parentElement.cloneNode(true);var c=box.querySelector('.copy');if(c)c.remove();var text=box.textContent.trim();var done=function(){btn.textContent='copied';btn.classList.add('ok');setTimeout(function(){btn.textContent='copy';btn.classList.remove('ok')},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done)}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}})});
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*40)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
